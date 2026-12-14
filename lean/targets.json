@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-135241-BCE4-DistinctPrefixLeastCommonMultipleReciprocalSumIsIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "8c2039d457dbe52dceefa07ec2d8f6945f01e6b3a3901f8fb3e7b710cc1ceab6",
+      "source": {
+        "revision": "bf06761eaec509c8429651ec881822bf3d4ca02f",
+        "path": "README.md",
+        "sha256": "70ed94661d82df5da1d7980631f17ceb60b411a1af626d0df2fe7afc5bcd2c3b",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "The Fibonacci Quarterly, vol. 12, no. 4 (1974), p. 335. In the letter dated January 1, 1973, use the primed series and its counting rule after “All I can show is that”.",
+        "prior_credit": "Paul Erdős reported the irrationality of the series taken over distinct prefix least common multiples in his 1973 letter, published in 1974. The letter gives the statement and its counting rule. A complete written proof remains to be located."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite set $P$ of primes with $|P|\\ge 2$, let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$. For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$. Let $D=\\{L_n:n\\ge 1\\}$ be the set of distinct prefix least common multiples.\n\nThe real series\n$$\\sum_{d\\in D}\\frac{1}{d}$$\nhas irrational sum. Each value in $D$ contributes a single term, at its first occurrence in the sequence of prefix least common multiples.",
+          "title": "Erdős Problem 269 variant on the irrationality of the sum of reciprocals of distinct prefix least common multiples",
+          "value": "The proposition fixes the prime-set hypotheses and counts a reciprocal at the first occurrence of each prefix least common multiple. A machine-checked proof would verify the reported irrationality for every admissible finite set of primes."
+        },
+        "zh": {
+          "statement": "给定任意有限素数集 $P$，假设 $|P|\\ge 2$。令 $a_1<a_2<\\cdots$ 严格递增地枚举所有素因子均属于 $P$ 的正整数。对每个 $n\\ge 1$，设 $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$。令 $D=\\{L_n:n\\ge 1\\}$ 为所有不同的前缀最小公倍数构成的集合。\n\n实数级数\n$$\\sum_{d\\in D}\\frac{1}{d}$$\n的和是无理数。$D$ 中每个值只贡献一项，在该值首次作为前缀最小公倍数出现时计入。",
+          "title": "Erdős 第 269 题变体（不同前缀最小公倍数的倒数和为无理数）",
+          "value": "命题固定素数集的条件，并在每个前缀最小公倍数首次出现时计入其倒数。机器核验的证明可验证原文对所有符合条件的有限素数集所报告的无理性。"
+        }
+      }
+    }
+  }
 }
