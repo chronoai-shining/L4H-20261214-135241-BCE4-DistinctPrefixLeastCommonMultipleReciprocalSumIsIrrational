@@ -1,0 +1,177 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite set $P$ of primes with $|P|\\ge 2$",
+      "id": "en-finite-primes",
+      "lean_fragment": "∀ (P : Finset ℕ),\n  (∀ p ∈ P, Nat.Prime p) → 2 ≤ P.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "给定任意有限素数集 $P$，假设 $|P|\\ge 2$。",
+      "id": "zh-finite-primes",
+      "lean_fragment": "∀ (P : Finset ℕ),\n  (∀ p ∈ P, Nat.Prime p) → 2 ≤ P.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$.",
+      "id": "en-positive-enumeration",
+      "lean_fragment": "let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $a_1<a_2<\\cdots$ 严格递增地枚举所有素因子均属于 $P$ 的正整数。",
+      "id": "zh-positive-enumeration",
+      "lean_fragment": "let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$.",
+      "id": "en-prefix-lcm",
+      "lean_fragment": "let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\ge 1$，设 $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$。",
+      "id": "zh-prefix-lcm",
+      "lean_fragment": "let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D=\\{L_n:n\\ge 1\\}$ be the set of distinct prefix least common multiples.",
+      "id": "en-distinct-values",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $D=\\{L_n:n\\ge 1\\}$ 为所有不同的前缀最小公倍数构成的集合。",
+      "id": "zh-distinct-values",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real series\n$$\\sum_{d\\in D}\\frac{1}{d}$$\nhas irrational sum.",
+      "id": "en-irrational-sum",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ =>\n    if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)\n    else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "实数级数\n$$\\sum_{d\\in D}\\frac{1}{d}$$\n的和是无理数。",
+      "id": "zh-irrational-sum",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ =>\n    if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)\n    else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each value in $D$ contributes a single term, at its first occurrence in the sequence of prefix least common multiples.",
+      "id": "en-first-occurrence",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D$ 中每个值只贡献一项，在该值首次作为前缀最小公倍数出现时计入。",
+      "id": "zh-first-occurrence",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The enumeration starts at $a_1=1$ because $1$ has no prime divisors.",
+      "id": "en-enumeration-start",
+      "lean_fragment": "0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "枚举从 $a_1=1$ 开始，因为 $1$ 没有素因子。",
+      "id": "zh-enumeration-start",
+      "lean_fragment": "0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first prefix gives $L_1=1$, so the term $1/L_1=1$ is included.",
+      "id": "en-first-term",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "第一个前缀给出 $L_1=1$，因此计入 $1/L_1=1$ 这一项。",
+      "id": "zh-first-term",
+      "lean_fragment": "if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $L_n$ is the least common multiple in the natural numbers of a nonempty prefix.",
+      "id": "en-natural-nonempty-prefix",
+      "lean_fragment": "let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个 $L_n$ 都是在自然数中对一个非空前缀取最小公倍数。",
+      "id": "zh-natural-nonempty-prefix",
+      "lean_fragment": "let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f0e70066326abda4dce5b307844318cbe06db157",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean proposition formalize the same series by retaining the first occurrence of each prefix least common multiple. A verified proof of the proposition would settle it for every admissible set.",
+      "credit": "Paul Erdős reported the result in a letter dated January 1, 1973 and published in 1974 on p. 335 of The Fibonacci Quarterly. His 1988 chapter explicitly sets the related finite-prime conjecture’s lower bound at two primes. The Formal Conjectures authors supply the shared enumeration and prefix definitions.",
+      "motivation": "Erdős’s 1974 letter reports that summing the reciprocals of distinct prefix least common multiples gives an irrational number. The proposition makes this counting rule precise for finite sets of at least two primes.",
+      "statement": "For every finite set $P$ of primes with $|P|\\ge 2$, let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$. For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$. Let $D=\\{L_n:n\\ge 1\\}$ be the set of distinct prefix least common multiples.\n\nThe real series\n$$\\sum_{d\\in D}\\frac{1}{d}$$\nhas irrational sum. Each value in $D$ contributes a single term, at its first occurrence in the sequence of prefix least common multiples.",
+      "title": "Erdős Problem 269 variant on the irrationality of the sum of reciprocals of distinct prefix least common multiples"
+    },
+    "zh": {
+      "contribution": "中英题面与 Lean 命题统一按首次出现记录每个前缀最小公倍数的倒数。经正式核验的证明将覆盖每一个符合条件的有限素数集。",
+      "credit": "Paul Erdős 在署于 1973 年 1 月 1 日、刊于 1974 年《The Fibonacci Quarterly》第 335 页的信中报告了该结果。他在 1988 年重述相关主猜想时明示有限素数集须多于一个素数。Formal Conjectures 作者组给出共用的枚举和前缀定义。",
+      "motivation": "Erdős 在 1974 年刊出的信中报告，不同前缀最小公倍数的倒数和是无理数。本题将这一计项规则用于所有至少含两个素数的有限集合。",
+      "statement": "给定任意有限素数集 $P$，假设 $|P|\\ge 2$。令 $a_1<a_2<\\cdots$ 严格递增地枚举所有素因子均属于 $P$ 的正整数。对每个 $n\\ge 1$，设 $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$。令 $D=\\{L_n:n\\ge 1\\}$ 为所有不同的前缀最小公倍数构成的集合。\n\n实数级数\n$$\\sum_{d\\in D}\\frac{1}{d}$$\n的和是无理数。$D$ 中每个值只贡献一项，在该值首次作为前缀最小公倍数出现时计入。",
+      "title": "Erdős 第 269 题变体（不同前缀最小公倍数的倒数和为无理数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-135241-BCE4-DistinctPrefixLeastCommonMultipleReciprocalSumIsIrrational",
+  "review_scope": {
+    "boundary_cases": "从 a_1=L_1=1 开始，首项一计一次且前缀总非空。对 P={2,3}，前缀 LCM 从 1, 2, 6, 12, 12 开始，第二个十二赋零。若只含一个素数 p，则去重和是有理数 p/(p−1)。",
+    "correspondence": {
+      "conclusion": "对每个合法 P，用实数倒数对 D 求可收敛和，断言该实数无理。真否定是存在至少一个合法 P 和一个有理数 q 使该集合的去重和等于 q。",
+      "correspondence": "相邻前缀 LCM 形成正整数整除链，严格增长等价于首次出现。首项单独保留，重复项权重为零。若 d_j 从 j=0 枚举不同 LCM，则 d_j≥2^j，几何上界保证稀疏 tsum 给出正文的级数和。",
+      "definitions": "a 为符合正性和素因子条件的自然数递增枚举，零基 a n 对应稿件 a_{n+1}。prefixLcm n 为前 n+1 项在自然数中的最小公倍数。首项或严格增长处代表 D 的一个不同值。",
+      "hypotheses": "给任意自然数有限集合 P，要求每个成员均为素数以及 P.card ≥ 2。元素可重复出现的素数列表在此用集合表示，基数按不同素数计。",
+      "reviewer": "site-review-dnOQXo5_l7Ly3M2PeYqnTvjRktwwE7YyEDWLgbhHMp4",
+      "scope": "冻结目标是有限素数集的去重版本。1974 年的有限逐前缀猜想和 1988 年报告的无限素数结果均采用逐前缀计项，独立于此处的来源归功。Erdős 归功于原结果的报告，本站证明归功以合规回执为据。",
+      "source_statement": "1974 年信中先列无撇号级数并标为猜想，接着在 “All I can show is that” 后报告带撇号级数的无理性，并逐字说明 “the summation is extended only over the distinct A_k’s”。冻结目标取报告的后一个命题。1974 年信未明示素数个数下限，1988 年第 106 页在相关逐前缀猜想中明确 “finite but of course greater than 1”。"
+    },
+    "dependencies": "冻结 Lean 文件只显式导入 Mathlib。固定 Formal Conjectures 代码支持枚举与前缀定义的比对，含逐前缀声明及 sorry。来源审核覆盖原文与命题语义，目标 elaboration 与证明均凭准确提交的正式 CI 及同次运行产物验收。",
+    "domains": "对自然数有限集合和正自然数枚举进行量化。LCM 在自然数中计算，倒数和与 Irrational 在实数中解释。",
+    "nonvacuity": "P={2,3} 满足全部假设。合法集合含一个素数的无穷次幂，枚举处处有定义，前缀 LCM 无界。一个合法集合的有理和即可给出全称命题的否定。",
+    "preparer": "site-publication-f0e70066326abda4dce5b307844318cbe06db157",
+    "reviewer": "site-review-dnOQXo5_l7Ly3M2PeYqnTvjRktwwE7YyEDWLgbhHMp4",
+    "source_sha256": "da85e689ce7609dca1596837c84c329083105b50b5bf3ca542b2f65e7b8745ce",
+    "target_digest": "8c2039d457dbe52dceefa07ec2d8f6945f01e6b3a3901f8fb3e7b710cc1ceab6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "The Fibonacci Quarterly, vol. 12, no. 4 (1974), p. 335. In the letter dated January 1, 1973, use the primed series and its counting rule after “All I can show is that”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős reported the irrationality of the series taken over distinct prefix least common multiples in his 1973 letter, published in 1974. The letter gives the statement and its counting rule. A complete written proof remains to be located.",
+    "revision": "f0e70066326abda4dce5b307844318cbe06db157",
+    "sha256": "da85e689ce7609dca1596837c84c329083105b50b5bf3ca542b2f65e7b8745ce"
+  },
+  "source_digest": "da85e689ce7609dca1596837c84c329083105b50b5bf3ca542b2f65e7b8745ce",
+  "sources": {
+    "README.md": {
+      "sha256": "da85e689ce7609dca1596837c84c329083105b50b5bf3ca542b2f65e7b8745ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (P : Finset ℕ),\n  (∀ p ∈ P, Nat.Prime p) → 2 ≤ P.card →\n  let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)\n  let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a\n  Irrational (tsum (fun n : ℕ =>\n    if n = 0 ∨ prefixLcm (n - 1) < prefixLcm n then\n      (1 : ℝ) / (prefixLcm n : ℝ)\n    else 0))\n)\n",
+    "state": "preparing",
+    "target_digest": "8c2039d457dbe52dceefa07ec2d8f6945f01e6b3a3901f8fb3e7b710cc1ceab6"
+  },
+  "target_id": "proposition"
+}
