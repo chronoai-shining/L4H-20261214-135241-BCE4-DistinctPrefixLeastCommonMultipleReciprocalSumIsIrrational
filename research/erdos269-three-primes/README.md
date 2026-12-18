@@ -1,4 +1,4 @@
-# The distinct prefix-LCM series for three primes
+# Irrationality of the distinct prefix-LCM series
 
 The Lean theorem `erdos269_distinct_three_primes` proves irrationality for every prime set of cardinality three using the admitted definitions. The distinct-denominator result is attributed to Erdős's 1973 letter, published in *The Fibonacci Quarterly* 12 (1974), p. 335. [Erdős Problem 269](https://www.erdosproblems.com/269) · [Frozen Lean statement](https://github.com/lean4human/L4H-20261214-135241-BCE4-DistinctPrefixLeastCommonMultipleReciprocalSumIsIrrational/blob/a343f0bb891b0bad4cf44e7d43765ec8bc2736fd/lean/targets/proposition/Target.lean)
 
@@ -8,7 +8,13 @@ For three primes, take logarithms. The three progressions of positive multiples 
 
 Under rationality, normalized tails have integer numerators in a fixed bounded interval. The recurrence multiplies a difference by at least two each time both stretches use the same next prime. Long identical margins therefore force the same state before and after the reversed blocks. For the orders `a,b,c` and `c,b,a`, the two recurrences give a difference of `(a-c)(b+1)D` for common denominator `D`. This is nonzero.
 
-Four distinct primes can have equal finite reciprocal-product sums in reverse order. Lean verifies the example `53,3,13,43` in `ReverseBlock.lean`. The case of four or more primes remains unresolved in this work. The problem forum also discusses a separate three-prime obstruction for the series that counts every prefix. [Forum discussion](https://www.erdosproblems.com/forum/thread/269)
+Four distinct primes can have equal finite reciprocal-product sums in reverse order. Lean verifies the example `53,3,13,43` in `ReverseBlock.lean`. The problem forum also discusses a separate three-prime obstruction for the series that counts every prefix. [Forum discussion](https://www.erdosproblems.com/forum/thread/269)
+
+## Even cardinality with 2 in the prime set
+
+The theorem `erdos269_distinct_even_prime_sets_containing_two` proves irrationality of the same series for every even-cardinality prime set containing 2. The window argument gives reversed central blocks of any size with the same surrounding words. The two blocks have the same product. The affine recurrence offset is the sum of the suffix products, including the empty suffix and excluding the whole block. Every suffix containing 2 is even. The number of odd suffixes changes parity under reversal because the block length is even and there is exactly one even prime. The distinct offsets contradict equality of the states immediately before and after the two blocks.
+
+The full statement also covers prime sets of even cardinality that omit 2 and odd-cardinality sets of size at least five. Those cases remain open in this formalization.
 
 ## Replay
 
@@ -19,7 +25,7 @@ topic_root="$PWD"
 paths="$(cd lean/environment && lake env printenv LEAN_PATH)"
 cd "$topic_root/research/erdos269-three-primes"
 export LEAN_PATH="$PWD:$paths"
-for name in GeneralPrefixHeight HeightSteps GeneralPowerEvents GeneralDenominators ScaledTails GeneralSeries SimultaneousReturn LogPowerClocks ClockPhases StableClockOrder PhaseWindows ClockRanking WindowWords PowerLabels WindowRealization ClockWindowBounds WindowMargins ThreePrimeWord ExactThreePrime ReverseBlock
+for name in GeneralPrefixHeight HeightSteps GeneralPowerEvents GeneralDenominators ScaledTails GeneralSeries SimultaneousReturn LogPowerClocks ClockPhases StableClockOrder PhaseWindows ClockRanking WindowWords PowerLabels WindowRealization ClockWindowBounds WindowMargins ThreePrimeWord ExactThreePrime ReverseBlock EvenPrimeReversal GeneralReversedWindow ExactEvenPrimesContainingTwo
 do
   elan run leanprover/lean4:v4.35.0 lean --trust=0 -DwarningAsError=true -o "$name.olean" "$name.lean" || exit
 done
